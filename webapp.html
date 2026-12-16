@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101a30">
+  <title>Coin Flip</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #101a30;
+      color: #f5f7ff;
+      font-synthesis: none;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      padding: 28px 18px;
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(84, 105, 176, .26), transparent 55%),
+        #101a30;
+    }
+
+    button { font: inherit; }
+
+    .app {
+      width: min(100%, 470px);
+      padding: 38px;
+      border: 1px solid rgba(255, 255, 255, .1);
+      border-radius: 28px;
+      background: rgba(24, 36, 61, .94);
+      box-shadow: 0 24px 80px rgba(0, 0, 0, .35);
+      text-align: center;
+    }
+
+    .eyebrow {
+      margin: 0 0 8px;
+      color: #a9b5d3;
+      font-size: .75rem;
+      font-weight: 750;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2rem, 8vw, 2.7rem);
+      letter-spacing: -.05em;
+    }
+
+    .subtitle {
+      margin: 10px 0 24px;
+      color: #b7c1d9;
+      line-height: 1.5;
+    }
+
+    .coin-stage {
+      display: grid;
+      min-height: 150px;
+      place-items: center;
+      perspective: 700px;
+    }
+
+    .coin {
+      width: 118px;
+      height: 118px;
+      display: grid;
+      place-items: center;
+      border: 7px double #f4c968;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #ffe9a1, #df9d2b);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, .25), inset 0 0 0 3px rgba(255, 255, 255, .23);
+      color: #553708;
+      font-family: Georgia, serif;
+      font-size: 1.25rem;
+      font-weight: 800;
+      transition: transform .18s ease;
+    }
+
+    .coin.flipping { animation: flip .7s ease-in-out; }
+
+    @keyframes flip {
+      0% { transform: rotateY(0) scale(1); }
+      45% { transform: rotateY(900deg) scale(1.12); }
+      100% { transform: rotateY(1800deg) scale(1); }
+    }
+
+    .pick-label {
+      margin: 18px 0 12px;
+      color: #dce3f4;
+      font-size: .94rem;
+      font-weight: 650;
+    }
+
+    .choices {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .choice {
+      min-height: 50px;
+      border: 1px solid #53617c;
+      border-radius: 13px;
+      background: #202e4a;
+      color: #edf1fb;
+      cursor: pointer;
+      font-weight: 700;
+      transition: border-color .2s, background .2s, transform .2s;
+    }
+
+    .choice:hover { border-color: #a9b8dd; transform: translateY(-1px); }
+    .choice[aria-pressed="true"] { border-color: #f4c968; background: #3a3b45; color: #ffe39a; }
+    .choice:focus-visible, .flip-button:focus-visible, .reset-button:focus-visible {
+      outline: 3px solid #a9c5ff;
+      outline-offset: 3px;
+    }
+
+    .flip-button {
+      width: 100%;
+      min-height: 54px;
+      margin-top: 16px;
+      border: 0;
+      border-radius: 14px;
+      background: #f4c968;
+      color: #27200f;
+      cursor: pointer;
+      font-size: 1rem;
+      font-weight: 800;
+      transition: filter .2s, transform .2s;
+    }
+
+    .flip-button:hover:not(:disabled) { filter: brightness(1.08); transform: translateY(-1px); }
+    .flip-button:disabled { cursor: not-allowed; opacity: .48; }
+
+    .result {
+      min-height: 48px;
+      margin: 18px 0 0;
+      color: #dce3f4;
+      line-height: 1.5;
+    }
+
+    .result strong { color: #ffe39a; }
+
+    .scoreboard {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      margin-top: 22px;
+      padding: 18px 8px;
+      border: 1px solid rgba(255, 255, 255, .09);
+      border-radius: 16px;
+      background: rgba(12, 21, 39, .45);
+    }
+
+    .score + .score { border-left: 1px solid rgba(255, 255, 255, .12); }
+    .score-value { display: block; font-size: 1.55rem; font-weight: 800; }
+    .score-name { color: #aeb9d1; font-size: .75rem; }
+
+    .reset-button {
+      margin-top: 18px;
+      padding: 8px 12px;
+      border: 0;
+      background: transparent;
+      color: #b9c5e0;
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .reset-button:hover { color: #fff; }
+
+    @media (max-width: 420px) {
+      .app { padding: 28px 22px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <p class="eyebrow">Take your chance</p>
+    <h1>Coin Flip</h1>
+    <p class="subtitle">Pick a side, then see if you can call the flip.</p>
+
+    <div class="coin-stage" aria-hidden="true">
+      <div class="coin" id="coin">?</div>
+    </div>
+
+    <p class="pick-label" id="pick-label">What’s your call?</p>
+    <div class="choices" role="group" aria-labelledby="pick-label">
+      <button class="choice" type="button" data-choice="Heads" aria-pressed="false">Heads</button>
+      <button class="choice" type="button" data-choice="Tails" aria-pressed="false">Tails</button>
+    </div>
+
+    <button class="flip-button" id="flip-button" type="button" disabled>Flip the coin</button>
+    <p class="result" id="result" aria-live="polite">Choose heads or tails to get started.</p>
+
+    <section class="scoreboard" aria-label="Score">
+      <div class="score">
+        <span class="score-value" id="wins">0</span>
+        <span class="score-name">Your wins</span>
+      </div>
+      <div class="score">
+        <span class="score-value" id="losses">0</span>
+        <span class="score-name">Computer</span>
+      </div>
+      <div class="score">
+        <span class="score-value" id="rounds">0</span>
+        <span class="score-name">Rounds</span>
+      </div>
+    </section>
+    <button class="reset-button" id="reset-button" type="button">Reset score</button>
+  </main>
+
+  <script>
+    const choiceButtons = document.querySelectorAll(".choice");
+    const flipButton = document.getElementById("flip-button");
+    const resetButton = document.getElementById("reset-button");
+    const coin = document.getElementById("coin");
+    const result = document.getElementById("result");
+    const winsDisplay = document.getElementById("wins");
+    const lossesDisplay = document.getElementById("losses");
+    const roundsDisplay = document.getElementById("rounds");
+
+    let playerChoice = null;
+    let wins = 0;
+    let losses = 0;
+    let rounds = 0;
+    let isFlipping = false;
+
+    choiceButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        playerChoice = button.dataset.choice;
+        choiceButtons.forEach((choiceButton) => {
+          choiceButton.setAttribute("aria-pressed", String(choiceButton === button));
+        });
+        flipButton.disabled = false;
+        result.textContent = `You picked ${playerChoice}. Ready to flip?`;
+      });
+    });
+
+    flipButton.addEventListener("click", () => {
+      if (!playerChoice || isFlipping) return;
+
+      isFlipping = true;
+      flipButton.disabled = true;
+      choiceButtons.forEach((button) => { button.disabled = true; });
+      coin.classList.remove("flipping");
+      void coin.offsetWidth;
+      coin.classList.add("flipping");
+      result.textContent = "The coin is flipping…";
+
+      window.setTimeout(() => {
+        const outcome = Math.random() < 0.5 ? "Heads" : "Tails";
+        const won = playerChoice === outcome;
+        rounds += 1;
+        if (won) wins += 1;
+        else losses += 1;
+
+        coin.textContent = outcome;
+        winsDisplay.textContent = wins;
+        lossesDisplay.textContent = losses;
+        roundsDisplay.textContent = rounds;
+        result.innerHTML = `${won ? "You got it!" : "Not this time."} The coin landed on <strong>${outcome}</strong>.`;
+        isFlipping = false;
+        flipButton.disabled = false;
+        choiceButtons.forEach((button) => { button.disabled = false; });
+      }, 720);
+    });
+
+    resetButton.addEventListener("click", () => {
+      wins = 0;
+      losses = 0;
+      rounds = 0;
+      winsDisplay.textContent = wins;
+      lossesDisplay.textContent = losses;
+      roundsDisplay.textContent = rounds;
+      coin.textContent = "?";
+      result.textContent = "Score reset. Choose heads or tails to play again.";
+    });
+  </script>
+</body>
+</html>

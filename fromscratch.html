@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Travel Journal</title>
+    <link rel="stylesheet" href="css/fromscratch.css">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <div class="header">
+        <h1>The Travel Journal</h1>
+        <p>Discover the world, one destination at a time.</p>
+    </div>
+
+    <!-- NAVIGATION -->
+    <div class="navigation">
+        <a href="#home">Home</a>
+        <a href="#destinations">Destinations</a>
+        <a href="#bucketlist">Travel Bucket List</a>
+        <a href="#tips">Travel Tips</a>
+    </div>
+
+    <!-- INTRODUCTION -->
+    <div class="intro" id="home">
+        <h2>Explore Somewhere New</h2>
+        <p>
+            Traveling allows us to experience different cultures,
+            discover beautiful places, and create memories that last
+            a lifetime. This page is dedicated to some of the most
+            beautiful destinations around the world.
+        </p>
+    </div>
+
+    <!-- DESTINATIONS -->
+    <div class="destinations" id="destinations">
+        <h2>Destinations Around the World</h2>
+        <p>Here are a few places that deserve a spot on your travel list.</p>
+
+        <div class="destination-card">
+            <h3>Amalfi Coast, Italy</h3>
+            <img src="assets/img/Almalfi.png" alt="Beautiful coastal village along the Amalfi Coast">
+            <p>
+                Famous for its colorful seaside villages, beautiful
+                beaches, and breathtaking Mediterranean views.
+            </p>
+        </div>
+
+        <div class="destination-card">
+            <h3>Paris, France</h3>
+            <img src="assets/img/Paris.png" alt="Eiffel Tower in Paris">
+            <p>
+                Known for its beautiful architecture, charming cafes,
+                museums, and romantic atmosphere.
+            </p>
+        </div>
+
+        <div class="destination-card">
+            <h3>Santorini, Greece</h3>
+            <img src="assets/img/Santorini.png" alt="White buildings overlooking the blue sea in Santorini">
+            <p>
+                A stunning island known for its white buildings,
+                blue rooftops, and incredible ocean views.
+            </p>
+        </div>
+
+    </div>
+
+    <!-- TRAVEL BUCKET LIST -->
+    <div class="bucketlist" id="bucketlist">
+        <h2>My Travel Bucket List</h2>
+        <p>Some places I would love to visit someday:</p>
+
+        <ol>
+            <li>Europe
+                <ul>
+                    <li>Italy</li>
+                    <li>France</li>
+                    <li>Greece</li>
+                    <li>Switzerland</li>
+                </ul>
+            </li>
+
+            <li>Asia
+                <ul>
+                    <li>Japan</li>
+                    <li>Thailand</li>
+                    <li>South Korea</li>
+                </ul>
+            </li>
+
+            <li>South America
+                <ul>
+                    <li>Brazil</li>
+                    <li>Peru</li>
+                </ul>
+            </li>
+        </ol>
+    </div>
+
+    <!-- TRAVEL TIPS -->
+    <div class="tips" id="tips">
+        <h2>Travel Tips</h2>
+        <p>
+            A little planning can make traveling much easier.
+            Research your destination, plan a budget, pack efficiently,
+            and leave time to explore!
+        </p>
+    </div>
+   <!-- TRAVEL VIDEO -->
+<div class="video-section" id="travelvideo">
+    <h2>Explore the World</h2>
+    <p>Get inspired by some of the most beautiful destinations on Earth.</p>
+
+    <iframe
+        width="100%"
+        height="450"
+        src="https://www.youtube.com/embed/mZUckMNR6dQ"
+        title="Beautiful Places Around the World"
+        frameborder="0"
+        allowfullscreen>
+    </iframe>
+</div>
+<!-- TABLEAU GRAPH -->
+<!-- TABLEAU GRAPH -->
+<div class="tableau-section" id="tableau">
+    <h2>Explore Global Tourism</h2>
+    <p>Explore this interactive visualization and discover travel patterns around the world.</p>
+
+    <div class="tableauPlaceholder" id="viz1797213498293" style="position: relative">
+        <object class="tableauViz" style="display:none;">
+            <param name="host_url" value="https://public.tableau.com/" />
+            <param name="embed_code_version" value="3" />
+            <param name="path" value="shared/JJZTK84GC" />
+            <param name="toolbar" value="yes" />
+            <param name="animate_transition" value="yes" />
+            <param name="display_static_image" value="yes" />
+            <param name="display_spinner" value="yes" />
+            <param name="display_overlay" value="yes" />
+            <param name="display_count" value="yes" />
+            <param name="language" value="en-US" />
+        </object>
+    </div>
+
+    <script type="text/javascript">
+        var divElement = document.getElementById('viz1797213498293');
+        var vizElement = divElement.getElementsByTagName('object')[0];
+
+        vizElement.style.width = '100%';
+        vizElement.style.height = '750px';
+
+        var scriptElement = document.createElement('script');
+        scriptElement.src = 'https://public.tableau.com/javascripts/api/viz_v1.js';
+        vizElement.parentNode.insertBefore(scriptElement, vizElement);
+    </script>
+</div>
+
+    <!-- RETURN TO HOMEPAGE -->
+    <div class="footer">
+    <h3>Explore More</h3>
+
+    <a href="fromscratch.html">Professional Homepage</a>
+    |
+    <a href="index.html">My Resume</a>
+    |
+    <a href="webapp.html">Interactive App</a>
+</div>
+
+</body>
+</html>
