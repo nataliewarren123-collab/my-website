@@ -1,0 +1,170 @@
+/* MAIN PAGE */
+body {
+    background-color: #F7F5F0;
+    color: #292724;
+    font-family: Georgia, serif;
+    font-size: 17px;
+    line-height: 1.7;
+    margin: 0;
+    padding: 0;
+}
+
+/* HEADER */
+.header {
+    background-color: #E8E1D8;
+    color: #292724;
+    text-align: center;
+    padding: 55px 20px;
+}
+
+.header h1 {
+    color: #292724;
+    font-size: 42px;
+    letter-spacing: 3px;
+    margin-bottom: 10px;
+}
+
+.header p {
+    color: #51483F;
+    font-size: 18px;
+}
+
+/* NAVIGATION */
+.navigation {
+    background-color: #51483F;
+    text-align: center;
+    padding: 18px;
+}
+
+.navigation a {
+    color: #FFFFFF;
+    text-decoration: none;
+    margin: 15px;
+    font-size: 16px;
+}
+
+.navigation a:hover {
+    color: #E8E1D8;
+    text-decoration: underline;
+}
+
+/* CONTENT SECTIONS */
+.intro, .destinations, .bucketlist, .tips {
+    padding: 40px 25px;
+    max-width: 1000px;
+    margin: auto;
+}
+
+/* HEADINGS */
+h2 {
+    color: #51483F;
+    font-size: 29px;
+}
+
+h3 {
+    color: #51483F;
+    font-size: 22px;
+}
+
+/* DESTINATION CARDS */
+.destination-card {
+    background-color: #FFFFFF;
+    color: #292724;
+    padding: 25px;
+    margin: 25px 0;
+    border: 1px solid #E8E1D8;
+}
+
+.destination-card img {
+    width: 100%;
+    max-width: 650px;
+    height: auto;
+}
+
+/* TRAVEL BUCKET LIST */
+.bucketlist {
+    background-color: #E8E1D8;
+}
+
+/* FOOTER */
+.footer {
+    background-color: #51483F;
+    text-align: center;
+    padding: 30px;
+}
+
+.footer a {
+    color: #FFFFFF;
+    text-decoration: none;
+}
+
+.footer a:hover {
+    color: #E8E1D8;
+    text-decoration: underline;
+}
+/* GENERAL PAGE IMPROVEMENTS */
+html {
+    scroll-behavior: smooth;
+}
+
+a {
+    transition: color 0.3s ease;
+}
+
+.intro {
+    text-align: center;
+    padding-top: 60px;
+    padding-bottom: 60px;
+}
+
+/* DESTINATION IMAGE STYLING */
+.destination-card {
+    border-radius: 4px;
+    box-shadow: 0 4px 12px rgba(41, 39, 36, 0.08);
+}
+
+.destination-card img {
+    display: block;
+    margin: 20px auto;
+    object-fit: cover;
+}
+
+/* SECTION SPACING */
+.destinations h2,
+.bucketlist h2,
+.tips h2 {
+    margin-bottom: 20px;
+}
+
+/* FOOTER */
+.footer {
+    margin-top: 40px;
+}
+
+/* MOBILE FRIENDLY DESIGN */
+@media (max-width: 600px) {
+    .header h1 {
+        font-size: 32px;
+    }
+
+    .navigation a {
+        display: inline-block;
+        margin: 8px;
+    }
+
+    .intro, .destinations, .bucketlist, .tips {
+        padding: 25px 18px;
+    }
+}
+/* TABLEAU VISUALIZATION */
+.tableau-section {
+    max-width: 1050px;
+    margin: auto;
+    padding: 40px 25px;
+    text-align: center;
+}
+
+.tableauPlaceholder {
+    width: 100%;
+    margin: 25px auto;
+}
